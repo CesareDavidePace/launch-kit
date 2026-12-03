@@ -1,0 +1,8 @@
+.env
+self-host/.env
+stale.txt
+__pycache__/
+.DS_Store
+_site/
+TODO-VERIFY.md
+marketing/

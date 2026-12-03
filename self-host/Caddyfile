@@ -1,0 +1,18 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$UMAMI_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy umami:3000
+}
+
+{$KUMA_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy uptime-kuma:3001
+}
+
+{$LISTMONK_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy listmonk:9000
+}

@@ -1,0 +1,4 @@
+# Remote MCP endpoints: they answer 401/405/406 to a plain GET (they need auth or POST),
+# so the link checker can't test them. Their docs links are still checked.
+^https://([a-z0-9-]+\.)*mcp\.
+^https://(api\.githubcopilot\.com|api\.crisp\.chat|api\.tally\.so)/mcp

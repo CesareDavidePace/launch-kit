@@ -1,0 +1,8 @@
+{
+  "name": "launch-kit",
+  "version": "0.1.0",
+  "description": "Plan and set up a free launch stack (hosting, email, analytics, monitoring, errors, newsletter, social, payments) and configure it through MCP servers.",
+  "license": "MIT",
+  "repository": "https://github.com/cesaredavidepace/launch-kit",
+  "keywords": ["launch", "saas", "indie", "free-tier", "mcp"]
+}

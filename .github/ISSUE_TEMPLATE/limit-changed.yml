@@ -1,0 +1,26 @@
+name: A free-plan limit changed
+description: Report a limit, price or term that is no longer correct
+labels: ["needs-verification"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: Name or id from data/tools.yaml
+      placeholder: resend
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed
+      placeholder: "The free plan is now 50 emails per day, not 100."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: Link to the vendor's own pricing page, docs or changelog (not a third-party article)
+    validations:
+      required: true

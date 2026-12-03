@@ -1,0 +1,13 @@
+{
+  "name": "launch-kit",
+  "owner": {
+    "name": "cesaredavidepace"
+  },
+  "plugins": [
+    {
+      "name": "launch-kit",
+      "source": "./",
+      "description": "Plan and set up a free launch stack and configure it through MCP servers."
+    }
+  ]
+}

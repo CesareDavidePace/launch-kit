@@ -1,0 +1,14 @@
+# Products and services launched with launch-kit.
+#
+# Add yours with a pull request. One entry per project:
+#
+#   - name: My Project                  # required
+#     url: https://myproject.com        # required
+#     tagline: "One line on what it does"   # required, max ~100 characters
+#     launched: "2027-01"               # required, YYYY-MM
+#     stack: [cloudflare-pages, umami, sentry, tally]   # ids from data/tools.yaml
+#     author: "@your-github-username"   # optional
+#
+# Keep it honest: list the tools you actually use.
+
+projects: []

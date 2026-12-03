@@ -1,0 +1,1284 @@
+# Single source of truth for launch-kit.
+# The README tables are generated from this file. Edit here, then run:
+#   python3 scripts/build_readme.py
+#
+# Fields:
+#   id            short unique id (used by showcase.yaml)
+#   name, url     name and website
+#   phase         0 = foundations, 1 = launch, 2 = growth
+#   need          the job it does (tools with the same need are alternatives)
+#   role          pick = recommended, alt = alternative
+#   kind          saas | self-hosted | both | library
+#   why           why pick it, in one line
+#   free_tier     what the free plan includes (for self-hosted: what you need to run it)
+#   gotchas       the traps to know before you rely on it
+#   commercial    yes | no | unclear  (commercial use allowed on the free plan)
+#   hq            where the company is based (matters for GDPR); "your server" for self-hosted
+#   license       self-hosted and libraries only
+#   pricing_url   official pricing or limits page
+#   verified      date the limits were last checked on the official page (YYYY-MM-DD); empty = not yet verified
+#   guide         setup guide in this repo (optional)
+#   mcp           status: official | community | none; endpoint: remote MCP URL; docs: setup page or repo; note
+#   api           link to the official API docs ("" if there is no public API)
+#   next_tier     first paid step: plan, price, includes, outgrow (roughly when you will need it)
+
+phases:
+  0:
+    title: "Phase 0 — Foundations"
+    when: "Day zero, before anything else"
+    intro: "Domain, code, hosting, data and email. Without these there is nothing to launch."
+  1:
+    title: "Phase 1 — Launch"
+    when: "Before you tell anyone you exist"
+    intro: "Know who visits and how they use the site, notice when it goes down or breaks, get found on Google, stay fast and stay legal."
+  2:
+    title: "Phase 2 — Growth"
+    when: "When the first users arrive"
+    intro: "Keep in touch with people, show up on social media, listen to feedback, answer questions and get paid."
+
+needs:
+  dns: "Domain & DNS"
+  code: "Code & CI"
+  hosting: "Website hosting"
+  database: "Database & login"
+  storage: "File storage & backups"
+  inbox: "Email on your domain (receive)"
+  transactional: "Automatic emails (send)"
+  analytics: "Visitor analytics"
+  behavior: "Session recordings & heatmaps"
+  uptime: "Uptime monitoring"
+  errors: "Error tracking"
+  seo: "Search engines"
+  performance: "Speed & Core Web Vitals"
+  consent: "Cookie consent"
+  newsletter: "Newsletter"
+  social: "Social media scheduling"
+  forms: "Forms & feedback"
+  support: "Live chat & support"
+  payments: "Payments"
+  images: "Image optimization & CDN"
+  ai: "AI API"
+  cron: "Scheduled jobs (cron)"
+  security: "Security checks"
+  search: "Site search"
+  roadmap: "Public roadmap & changelog"
+
+tools:
+  # ======================= Phase 0 =======================
+  - id: cloudflare-dns
+    name: Cloudflare DNS
+    url: https://www.cloudflare.com/
+    phase: 0
+    need: dns
+    role: pick
+    kind: saas
+    why: "Free, fast DNS with automatic HTTPS, and it unlocks Pages, Email Routing and R2 in the same dashboard."
+    free_tier:
+      - "DNS, proxy/CDN, Universal SSL, DDoS protection and a basic WAF on the Free plan"
+      - "70 rules and 10,000 bulk redirects"
+      - "Buy the domain anywhere; Cloudflare Registrar sells it at cost, with no markup"
+    gotchas:
+      - "Email Routing only works if the domain's nameservers point to Cloudflare"
+      - "Free plan support is community forums and docs only"
+      - "The terms forbid collecting card details on a site served on the Free plan: take payments on a hosted page such as Stripe Checkout"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://www.cloudflare.com/plans/
+    next_tier:
+      plan: "Pro"
+      price: "$20/mo billed yearly ($25 monthly)"
+      includes: "Image optimization, 225 rules, better bot protection, ticket support"
+      outgrow: "Rarely needed for a launch; mainly for image optimization or support tickets"
+    mcp:
+      status: official
+      docs: https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/
+      note: "Cloudflare API MCP server covers the whole Cloudflare API, DNS included"
+    api: "https://developers.cloudflare.com/api/"
+    verified: "2026-12-03"
+    guide: guides/domain-and-dns.md
+
+  - id: github
+    name: GitHub
+    url: https://github.com/
+    phase: 0
+    need: code
+    role: pick
+    kind: saas
+    why: "Unlimited repositories, and Actions to run tests, deploys and scheduled jobs."
+    free_tier:
+      - "Unlimited public and private repositories"
+      - "Actions free on public repositories with standard runners"
+      - "Private repositories: $12 of included Actions compute per month"
+    gotchas:
+      - "Since October 2026 the private-repo allowance is a dollar amount, not minutes: macOS and larger runners burn it much faster"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://docs.github.com/en/get-started/learning-about-github/githubs-plans
+    next_tier:
+      plan: "Team"
+      price: "$4 per user/month"
+      includes: "An organization with 3,000 Actions minutes a month and 2 GB of Packages storage"
+      outgrow: "Several people working on private repositories, or heavy CI on them"
+    mcp:
+      status: official
+      endpoint: https://api.githubcopilot.com/mcp/
+      docs: https://github.com/github/github-mcp-server
+    api: "https://docs.github.com/en/rest"
+    verified: "2026-12-03"
+
+  - id: cloudflare-pages
+    name: Cloudflare Pages
+    url: https://pages.cloudflare.com/
+    phase: 0
+    need: hosting
+    role: pick
+    kind: saas
+    why: "Unlimited bandwidth on the free plan and commercial use allowed: the default for a static or JAMstack site."
+    free_tier:
+      - "500 builds per month, 1 build at a time"
+      - "Unlimited sites, static requests and bandwidth"
+      - "100 custom domains per project"
+    gotchas:
+      - "Pages Functions count against your Workers plan quota"
+      - "25 MiB maximum per file"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://developers.cloudflare.com/pages/platform/limits/
+    next_tier:
+      plan: "Pro"
+      price: "$20/mo billed yearly ($25 monthly)"
+      includes: "5,000 builds a month, 5 concurrent builds"
+      outgrow: "More than ~16 deploys a day"
+    mcp:
+      status: official
+      docs: https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/
+      note: "Via the Cloudflare API MCP server and the Workers Builds server"
+    api: "https://developers.cloudflare.com/api/"
+    verified: "2026-12-03"
+    guide: guides/hosting.md
+
+  - id: vercel-hobby
+    name: Vercel (Hobby)
+    url: https://vercel.com/
+    phase: 0
+    need: hosting
+    role: alt
+    kind: saas
+    why: "The smoothest option for Next.js, but the free plan is for personal projects only."
+    free_tier:
+      - "Free Hobby plan with monthly usage limits; if you exceed one, that feature stops until 30 days have passed"
+    gotchas:
+      - "Hobby is restricted to non-commercial, personal use: a project that makes money belongs on Pro"
+    commercial: "no"
+    hq: "USA"
+    pricing_url: https://vercel.com/docs/plans/hobby
+    next_tier:
+      plan: "Pro"
+      price: "$20 per user per month, incl. $20 usage credit"
+      includes: "Commercial use, 1 TB transfer"
+      outgrow: "As soon as the project makes money"
+    mcp:
+      status: official
+      endpoint: https://mcp.vercel.com
+      docs: https://vercel.com/docs/agent-resources/vercel-mcp
+    api: "https://vercel.com/docs/rest-api"
+    verified: "2026-12-03"
+
+  - id: supabase
+    name: Supabase
+    url: https://supabase.com/
+    phase: 0
+    need: database
+    role: pick
+    kind: both
+    why: "Postgres, login, file storage and realtime in one project, with a generous auth allowance."
+    free_tier:
+      - "2 active projects"
+      - "500 MB database per project, 1 GB file storage, 5 GB egress"
+      - "50,000 monthly active users for auth"
+    gotchas:
+      - "Free projects pause after 1 week of inactivity and stay offline until you resume them"
+      - "No automatic backups on the free plan: export your data yourself"
+    commercial: "yes"
+    hq: "USA"
+    license: "Apache-2.0"
+    pricing_url: https://supabase.com/pricing
+    next_tier:
+      plan: "Pro"
+      price: "from $25/mo"
+      includes: "100,000 MAU, 8 GB disk per project, no pausing"
+      outgrow: "Database over 500 MB, or the app can't afford to pause"
+    mcp:
+      status: official
+      endpoint: https://mcp.supabase.com/mcp
+      docs: https://supabase.com/docs/guides/getting-started/mcp
+      note: "Official Claude connector; add ?read_only=true for read-only"
+    api: "https://supabase.com/docs/reference/api/introduction"
+    verified: "2026-12-03"
+    guide: guides/database-and-login.md
+
+  - id: neon
+    name: Neon
+    url: https://neon.com/
+    phase: 0
+    need: database
+    role: alt
+    kind: saas
+    why: "Serverless Postgres that scales to zero instead of pausing, with up to 100 free projects."
+    free_tier:
+      - "100 projects, 10 branches each"
+      - "1 GB storage and 100 CU-hours of compute per project per month (20 GB total)"
+      - "5 GB public network transfer"
+    gotchas:
+      - "Hitting the storage limit makes writes fail until you free space or upgrade"
+      - "Scale-to-zero means a cold start of a moment on the first query after 5 idle minutes"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://neon.com/docs/introduction/plans
+    next_tier:
+      plan: "Launch"
+      price: "pay as you go: $0.106 per CU-hour, $0.35 per GB-month"
+      includes: "Autoscaling up to 16 CU, no monthly minimum"
+      outgrow: "Database over 1 GB or compute that must stay on"
+    mcp:
+      status: official
+      endpoint: https://mcp.neon.tech/mcp
+      docs: https://neon.com/docs/ai/mcp
+      note: "Official Claude connector; add ?readonly=true for read-only"
+    api: "https://api-docs.neon.tech/reference/getting-started-with-neon-api"
+    verified: "2026-12-03"
+
+  - id: clerk
+    name: Clerk
+    url: https://clerk.com/
+    phase: 0
+    need: database
+    role: alt
+    kind: saas
+    why: "Drop-in login, sign-up and user profile components if your database is elsewhere."
+    free_tier:
+      - "50,000 monthly retained users per application (raised from 10,000 in February 2026)"
+      - "Unlimited applications"
+    gotchas:
+      - "Counts retained users: people who come back 24+ hours after signing up"
+      - "Clerk branding on the components in the free plan"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://clerk.com/pricing
+    next_tier:
+      plan: "Pro"
+      price: "$25/mo ($20 billed yearly)"
+      includes: "50,000 retained users, then $0.02 each"
+      outgrow: "More than 50,000 retained users, or removing Clerk branding"
+    mcp:
+      status: official
+      endpoint: https://mcp.clerk.com/mcp
+      docs: https://clerk.com/docs/guides/ai/mcp/clerk-mcp-server
+      note: "Beta"
+    api: "https://clerk.com/docs/reference/backend-api"
+    verified: "2026-12-03"
+
+  - id: cloudflare-r2
+    name: Cloudflare R2
+    url: https://www.cloudflare.com/developer-platform/products/r2/
+    phase: 0
+    need: storage
+    role: pick
+    kind: saas
+    why: "S3-compatible storage with zero egress fees: user uploads, images and off-site backups."
+    free_tier:
+      - "10 GB-month of storage"
+      - "1 million Class A (write) and 10 million Class B (read) operations per month"
+      - "Egress free"
+    gotchas:
+      - "The free tier only covers Standard storage, not Infrequent Access"
+      - "Requires a payment method on file to enable R2"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://developers.cloudflare.com/r2/pricing/
+    next_tier:
+      plan: "Pay as you go"
+      price: "$0.015 per GB-month"
+      includes: "Egress stays free"
+      outgrow: "More than 10 GB stored"
+    mcp:
+      status: official
+      docs: https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/
+      note: "Via the Cloudflare API MCP server or the Workers Bindings server"
+    api: "https://developers.cloudflare.com/r2/api/"
+    verified: "2026-12-03"
+
+  - id: cloudflare-email-routing
+    name: Cloudflare Email Routing
+    url: https://www.cloudflare.com/developer-platform/products/email-routing/
+    phase: 0
+    need: inbox
+    role: pick
+    kind: saas
+    why: "hello@yourdomain.com delivered to your Gmail, free, in five minutes."
+    free_tier:
+      - "Custom addresses and forwarding"
+      - "Up to 200 rules and 200 destination addresses"
+      - "Messages up to 25 MiB"
+    gotchas:
+      - "It receives and forwards, it does not send: to reply as hello@yourdomain.com you need an SMTP (Resend or Brevo)"
+      - "Requires Cloudflare to manage the domain's DNS"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://developers.cloudflare.com/email-routing/limits/
+    next_tier: false
+    mcp:
+      status: official
+      docs: https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/
+      note: "Via the Cloudflare API MCP server"
+    api: "https://developers.cloudflare.com/api/"
+    verified: "2026-12-03"
+    guide: guides/email.md
+
+  - id: resend
+    name: Resend
+    url: https://resend.com/
+    phase: 0
+    need: transactional
+    role: pick
+    kind: saas
+    why: "The simplest API for confirmations, password resets and notifications."
+    free_tier:
+      - "3,000 emails per month, max 100 per day"
+      - "3 verified domains"
+      - "Marketing email to up to 1,000 contacts"
+    gotchas:
+      - "The daily cap is the one that bites: 100 emails, reset at midnight UTC"
+      - "Received emails count toward the quota too"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://resend.com/pricing
+    next_tier:
+      plan: "Pro"
+      price: "$20/mo"
+      includes: "50,000 emails a month, no daily cap, 10 domains"
+      outgrow: "More than 100 emails on a single day"
+    mcp:
+      status: official
+      endpoint: https://mcp.resend.com/mcp
+      docs: https://resend.com/docs/mcp-server
+    api: "https://resend.com/docs/api-reference/introduction"
+    verified: "2026-12-03"
+    guide: guides/email.md
+
+  - id: brevo-transactional
+    name: Brevo
+    url: https://www.brevo.com/
+    phase: 0
+    need: transactional
+    role: alt
+    kind: saas
+    why: "EU-based; the same account handles transactional email and newsletters."
+    free_tier:
+      - "300 emails per day (about 9,000 per month)"
+      - "Up to 100,000 contacts"
+    gotchas:
+      - "Brevo branding on free emails"
+      - "Unused daily sends do not roll over"
+    commercial: "yes"
+    hq: "France"
+    pricing_url: https://help.brevo.com/hc/en-us/articles/208580669
+    next_tier:
+      plan: "Starter"
+      price: "from $9/mo"
+      includes: "No daily sending cap, monthly email volume from 5,000"
+      outgrow: "More than 300 emails on a single day"
+    mcp:
+      status: official
+      endpoint: https://mcp.brevo.com/v1/brevo/mcp
+      docs: https://developers.brevo.com/docs/mcp-protocol
+      note: "Needs an API key with the MCP option enabled"
+    api: "https://developers.brevo.com/"
+    verified: "2026-12-03"
+
+  # ======================= Phase 1 =======================
+  - id: umami
+    name: Umami
+    url: https://umami.is/
+    phase: 1
+    need: analytics
+    role: pick
+    kind: both
+    why: "Cookieless analytics: no consent banner needed for stats, and a dashboard you understand at a glance."
+    free_tier:
+      - "Cloud Hobby: up to 100,000 events per month, 1 website, 6 months of data"
+      - "Self-hosted: free and unlimited, needs a server with PostgreSQL"
+    gotchas:
+      - "On the free Cloud plan every pageview and custom event counts toward the 100,000"
+      - "Self-hosted: never change APP_SECRET after the first start"
+    commercial: "yes"
+    hq: "USA (Cloud) / your server"
+    license: "MIT"
+    pricing_url: https://umami.is/pricing
+    next_tier:
+      plan: "Pro (Cloud)"
+      price: "$20/mo"
+      includes: "1M events, 20 websites, 2 years of data"
+      outgrow: "~30,000 visits a month (at ~3 events per visit) or a second website. Or self-host for the cost of a small VPS"
+    mcp:
+      status: community
+      docs: https://github.com/Macawls/umami-mcp-server
+      note: "No official server; several community ones, for Cloud and self-hosted"
+      reviewed: "2026-12-03"
+    api: "https://umami.is/docs/api"
+    verified: "2026-12-03"
+    guide: guides/analytics.md
+
+  - id: cloudflare-web-analytics
+    name: Cloudflare Web Analytics
+    url: https://www.cloudflare.com/web-analytics/
+    phase: 1
+    need: analytics
+    role: alt
+    kind: saas
+    why: "Zero setup if the site is already on Cloudflare; cookieless."
+    free_tier:
+      - "Free on every plan, with no pageview cap"
+      - "Up to 10 sites not proxied through Cloudflare (soft limit); unlimited if proxied"
+      - "No cookies or localStorage, no fingerprinting"
+      - "Works on any site with a JS snippet, or is injected automatically if the site is proxied"
+    gotchas:
+      - "Less detail than Umami: no custom events such as button clicks, no UTM parameters"
+      - "Ad blockers (Brave, uBlock and others) block the beacon, so numbers run low"
+      - "Full detail only for the last 7 days, then data is sampled; the dashboard shows 6 months"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://www.cloudflare.com/web-analytics/
+    mcp:
+      status: official
+      endpoint: https://graphql.mcp.cloudflare.com/mcp
+      docs: https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/
+      note: "Via the Cloudflare GraphQL analytics server"
+    api: "https://developers.cloudflare.com/analytics/graphql-api/"
+    verified: "2026-12-03"
+
+  - id: clarity
+    name: Microsoft Clarity
+    url: https://clarity.microsoft.com/
+    phase: 1
+    need: behavior
+    role: pick
+    kind: saas
+    why: "Watch real sessions and see heatmaps of where people click and how far they scroll, with no traffic limits."
+    free_tier:
+      - "Free forever, no traffic limits, unlimited sites"
+      - "Session recordings, click and scroll heatmaps, rage and dead click detection"
+    gotchas:
+      - "Requires explicit consent in the EEA, UK and Switzerland: you need a cookie banner"
+      - "Must not be used on sites targeting users under 18"
+      - "Recordings are kept for 30 days"
+    commercial: "yes"
+    hq: "USA (EU customers contract with Microsoft Ireland)"
+    pricing_url: https://clarity.microsoft.com/pricing
+    mcp:
+      status: official
+      docs: https://github.com/microsoft/clarity-mcp-server
+      note: "Local (npx @microsoft/clarity-mcp-server) and Claude connector; the Data Export API allows 10 requests per project per day"
+    api: "https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-data-export-api"
+    verified: "2026-12-03"
+    guide: guides/session-recordings.md
+
+  - id: posthog
+    name: PostHog
+    url: https://posthog.com/
+    phase: 1
+    need: behavior
+    role: alt
+    kind: both
+    why: "Recordings plus product analytics, funnels, feature flags and surveys in one tool, with an EU cloud."
+    free_tier:
+      - "5,000 web session recordings per month"
+      - "1 million analytics events, 1 million feature flag requests, 1,500 survey responses per month"
+      - "1 project, 1-year data retention"
+    gotchas:
+      - "Autocapture records every click: the 1 million events go faster than you expect"
+      - "Set a billing limit per product before adding a card"
+    commercial: "yes"
+    hq: "USA (EU cloud available)"
+    license: "MIT"
+    pricing_url: https://posthog.com/pricing
+    next_tier:
+      plan: "Pay as you go"
+      price: "$0 base; e.g. $0.00005 per analytics event over 1M, $0.005 per recording over 5,000"
+      includes: "Same products, per-product billing limits"
+      outgrow: "More than 1M events or 5,000 recordings a month"
+    mcp:
+      status: official
+      endpoint: https://mcp.posthog.com/mcp
+      docs: https://posthog.com/docs/model-context-protocol
+    api: "https://posthog.com/docs/api"
+    verified: "2026-12-03"
+    guide: guides/session-recordings.md
+
+  - id: uptimerobot
+    name: UptimeRobot
+    url: https://uptimerobot.com/
+    phase: 1
+    need: uptime
+    role: pick
+    kind: saas
+    why: "The largest free plan: an email the moment the site stops responding."
+    free_tier:
+      - "50 monitors, checked every 5 minutes"
+      - "1 basic status page"
+      - "5 notification integrations"
+    gotchas:
+      - "Between 2024 and 2026 the free plan was personal and non-commercial only; the terms now say it is 'available for any use, including commercial and business use'"
+      - "Monitoring history and email reports are kept for 3 months only"
+      - "A 5-minute interval can miss short outages"
+    commercial: "yes"
+    hq: "Slovakia"
+    pricing_url: https://uptimerobot.com/pricing/
+    next_tier:
+      plan: "Solo"
+      price: "from €9/mo billed yearly (€10 monthly)"
+      includes: "60-second checks, SSL and DNS monitors, 3 status pages on your domain"
+      outgrow: "You need 1-minute checks or a status page on your own domain"
+    mcp:
+      status: official
+      endpoint: https://mcp.uptimerobot.com/mcp
+      docs: https://help.uptimerobot.com/en/articles/12928342-uptimerobot-mcp-integration-guide
+    api: "https://uptimerobot.com/api/"
+    verified: "2026-12-03"
+    guide: guides/monitoring.md
+
+  - id: better-stack
+    name: Better Stack
+    url: https://betterstack.com/
+    phase: 1
+    need: uptime
+    role: alt
+    kind: saas
+    why: "Fewer monitors but faster checks, Slack alerts and clear commercial use."
+    free_tier:
+      - "10 monitors and heartbeats, checked every 3 minutes"
+      - "1 status page, email and Slack alerts"
+    gotchas:
+      - "The jump to paid is steep (billed per on-call responder)"
+    commercial: "yes"
+    hq: ""
+    pricing_url: https://betterstack.com/pricing
+    next_tier:
+      plan: "Responder"
+      price: "$29/mo billed yearly ($34 monthly) per on-call person"
+      includes: "Phone and SMS alerts, faster checks"
+      outgrow: "You need phone/SMS alerts or more than 10 monitors"
+    mcp:
+      status: official
+      endpoint: https://mcp.betterstack.com
+      docs: https://betterstack.com/docs/getting-started/integrations/mcp/
+    api: "https://betterstack.com/docs/uptime/api/getting-started-with-uptime-api/"
+    verified: "2026-12-03"
+
+  - id: uptime-kuma
+    name: Uptime Kuma
+    url: https://github.com/louislam/uptime-kuma
+    phase: 1
+    need: uptime
+    role: alt
+    kind: self-hosted
+    why: "Unlimited monitors and status pages on your own server."
+    free_tier:
+      - "Free and open source; runs in a few hundred MB of RAM"
+      - "HTTP, keyword, ping, TCP, DNS, Docker and push monitors, checks every 20 seconds"
+      - "90+ notification services, multiple status pages on your own domains"
+      - "One Docker container (louislam/uptime-kuma:2), or Node.js 20.4+ on Linux or Windows"
+    gotchas:
+      - "If it runs on the same server as your site, it goes down with it: host it elsewhere"
+      - "Keep the data folder on a local disk: network file systems such as NFS can corrupt its SQLite database"
+      - "Version 3 is in beta with breaking changes: stay on the 2.x Docker tag until it is stable"
+    commercial: "yes"
+    hq: "your server"
+    license: "MIT"
+    pricing_url: https://github.com/louislam/uptime-kuma
+    mcp:
+      status: community
+      docs: https://github.com/nitishagar/hermes-kuma
+      note: "Community and little used; stable Uptime Kuma has no REST API (it uses Socket.IO). Version 3 (beta) adds an API and MCP"
+      reviewed: "2026-12-03"
+    api: ""
+    verified: "2026-12-03"
+    guide: self-host/README.md
+
+  - id: sentry
+    name: Sentry
+    url: https://sentry.io/
+    phase: 1
+    need: errors
+    role: pick
+    kind: saas
+    why: "Tells you which line of code broke, for which user, on which browser."
+    free_tier:
+      - "Developer plan: 5,000 errors per month, 1 user"
+      - "Email alerts"
+    gotchas:
+      - "One user only: a second person means the Team plan"
+      - "A bug inside a loop can burn the monthly quota in hours: turn on spike protection"
+    commercial: "yes"
+    hq: "USA (EU data region available)"
+    pricing_url: https://sentry.io/pricing/
+    next_tier:
+      plan: "Team"
+      price: "$26/mo billed yearly ($29 monthly)"
+      includes: "50,000 errors, unlimited users"
+      outgrow: "A second team member, or more than 5,000 errors a month"
+    mcp:
+      status: official
+      endpoint: https://mcp.sentry.dev/mcp
+      docs: https://docs.sentry.io/product/sentry-mcp/
+    api: "https://docs.sentry.io/api/"
+    verified: "2026-12-03"
+    guide: guides/error-tracking.md
+
+  - id: search-console
+    name: Google Search Console
+    url: https://search.google.com/search-console
+    phase: 1
+    need: seo
+    role: pick
+    kind: saas
+    why: "Tells Google you exist and shows the searches people use to find you."
+    free_tier:
+      - "Free"
+      - "Search queries, clicks, impressions and indexing status for your site"
+      - "16 months of search performance history"
+    gotchas:
+      - "A Domain property (all subdomains, http and https) can only be verified with a DNS record; a URL-prefix property also accepts an HTML file or meta tag"
+      - "Data shows up 2–3 days late, and a new property takes a few days to start collecting"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://search.google.com/search-console/about
+    mcp:
+      status: community
+      docs: https://github.com/surendranb/google-search-console-mcp
+      note: "No official server; several community ones (read-only is safest)"
+      reviewed: "2026-12-03"
+    api: "https://developers.google.com/webmaster-tools"
+    verified: "2026-12-03"
+    guide: guides/search-engines.md
+
+  - id: bing-webmaster
+    name: Bing Webmaster Tools
+    url: https://www.bing.com/webmasters
+    phase: 1
+    need: seo
+    role: alt
+    kind: saas
+    why: "Imports from Search Console in one click and covers Bing plus the engines built on its index."
+    free_tier:
+      - "Free"
+      - "IndexNow: tell Bing, Yandex, Naver, Seznam and Yep about new pages instantly"
+    gotchas:
+      - "IndexNow does not reach Google: Google still needs Search Console and a sitemap"
+      - "The API uses one key per user, not per site; the old SOAP/POX APIs were retired in August 2026"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://www.bing.com/webmasters
+    mcp:
+      status: none
+    api: "https://learn.microsoft.com/en-us/bingwebmaster/"
+    verified: "2026-12-03"
+    guide: guides/search-engines.md
+
+  - id: pagespeed
+    name: PageSpeed Insights
+    url: https://pagespeed.web.dev/
+    phase: 1
+    need: performance
+    role: pick
+    kind: saas
+    why: "Measures speed and Core Web Vitals on real devices and tells you what to fix first."
+    free_tier:
+      - "Free, no account; the API works with a free Google Cloud key"
+      - "Lab test plus real-user data (Core Web Vitals over the last 28 days) when Chrome has enough of it"
+    gotchas:
+      - "Field data (real users) only appears once the site has enough traffic; until then you see lab data"
+      - "Google plans to drop real-user data from the PageSpeed API: use the CrUX API for it"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://pagespeed.web.dev/
+    mcp:
+      status: none
+    api: "https://developers.google.com/speed/docs/insights/v5/get-started"
+    verified: "2026-12-03"
+    guide: guides/search-engines.md
+
+  - id: cookieconsent
+    name: CookieConsent (orestbida)
+    url: https://github.com/orestbida/cookieconsent
+    phase: 1
+    need: consent
+    role: pick
+    kind: library
+    why: "A lightweight open-source banner that blocks scripts like Clarity until the visitor says yes."
+    free_tier:
+      - "Free and open source, no account, hosted with your site"
+      - "Blocks a script until consent: add type=\"text/plain\" and data-category to its tag"
+    gotchas:
+      - "You only need it if you use tools that set non-essential cookies (Clarity, Google Analytics, ad pixels)"
+      - "Google Consent Mode is not built in: wire it yourself with the documented gtag example"
+      - "Does not work with Google AdSense, Ad Manager or AdMob (since January 2024)"
+    commercial: "yes"
+    hq: "your site"
+    license: "MIT"
+    pricing_url: https://github.com/orestbida/cookieconsent
+    mcp:
+      status: none
+      note: "Front-end library, nothing to manage remotely"
+    api: "https://cookieconsent.orestbida.com/"
+    verified: "2026-12-03"
+    guide: gdpr/README.md
+
+  # ======================= Phase 2 =======================
+  - id: brevo-newsletter
+    name: Brevo
+    url: https://www.brevo.com/
+    phase: 2
+    need: newsletter
+    role: pick
+    kind: saas
+    why: "The biggest free sending allowance, EU-based."
+    free_tier:
+      - "300 emails per day"
+      - "Up to 100,000 contacts"
+      - "Basic automations"
+    gotchas:
+      - "With more than 300 subscribers a campaign goes out in daily batches you have to requeue by hand"
+      - "Brevo branding on free emails"
+    commercial: "yes"
+    hq: "France"
+    pricing_url: https://www.brevo.com/pricing/
+    next_tier:
+      plan: "Starter"
+      price: "from $9/mo"
+      includes: "No daily sending cap, monthly email volume from 5,000"
+      outgrow: "A list bigger than ~300 people that you mail in one go"
+    mcp:
+      status: official
+      endpoint: https://mcp.brevo.com/v1/brevo/mcp
+      docs: https://developers.brevo.com/docs/mcp-protocol
+      note: "Needs an API key with the MCP option enabled"
+    api: "https://developers.brevo.com/"
+    verified: "2026-12-03"
+    guide: guides/newsletter.md
+
+  - id: mailerlite
+    name: MailerLite
+    url: https://www.mailerlite.com/
+    phase: 2
+    need: newsletter
+    role: alt
+    kind: saas
+    why: "Polished editor and signup forms."
+    free_tier:
+      - "250 subscribers, 2,500 emails per month"
+      - "2 users, 1 website, 1 landing page, 3 forms"
+    gotchas:
+      - "The free plan was cut twice between 2025 and 2026 (from 1,000 to 250 subscribers)"
+    commercial: "yes"
+    hq: "Lithuania"
+    pricing_url: https://www.mailerlite.com/pricing
+    next_tier:
+      plan: "Comfort"
+      price: "from $12/mo"
+      includes: "Higher sending limits, 3 seats"
+      outgrow: "More than 250 subscribers"
+    mcp:
+      status: official
+      endpoint: https://mcp.mailerlite.com/mcp
+      docs: https://developers.mailerlite.com/mcp
+    api: "https://developers.mailerlite.com/docs/"
+    verified: "2026-12-03"
+
+  - id: listmonk
+    name: Listmonk
+    url: https://listmonk.app/
+    phase: 2
+    need: newsletter
+    role: alt
+    kind: self-hosted
+    why: "Newsletters on your own server with no subscriber limit."
+    free_tier:
+      - "Free and open source; a single binary or one Docker container plus PostgreSQL 12+"
+      - "Needs an SMTP to send (Resend, Brevo, Amazon SES...)"
+    gotchas:
+      - "Your real limit becomes your SMTP's limit"
+      - "Version 7 is in beta: the :latest image is still the stable 6.x, avoid the beta and nightly tags"
+    commercial: "yes"
+    hq: "your server"
+    license: "AGPL-3.0"
+    pricing_url: https://listmonk.app/
+    mcp:
+      status: community
+      docs: https://github.com/rhnvrm/listmonk-mcp
+      note: "Community, actively maintained"
+      reviewed: "2026-12-03"
+    api: "https://listmonk.app/docs/apis/apis/"
+    verified: "2026-12-03"
+    guide: self-host/README.md
+
+  - id: buffer
+    name: Buffer
+    url: https://buffer.com/
+    phase: 2
+    need: social
+    role: pick
+    kind: saas
+    why: "Write a week of posts in one sitting and they go out on their own."
+    free_tier:
+      - "3 social channels"
+      - "10 scheduled posts per channel at a time (the queue refills as posts go out)"
+      - "1 user, 100 saved ideas"
+    gotchas:
+      - "10 queued posts per channel: at one post a day you can plan about 10 days ahead"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://buffer.com/pricing
+    next_tier:
+      plan: "Essentials"
+      price: "$5 per channel per month"
+      includes: "Unlimited scheduled posts, analytics"
+      outgrow: "Planning more than 10 posts ahead on a channel, or a 4th channel"
+    mcp:
+      status: official
+      endpoint: https://mcp.buffer.com/mcp
+      docs: https://developers.buffer.com/guides/integrations/mcp.html
+      note: "Available on every plan, including Free"
+    api: "https://developers.buffer.com/"
+    verified: "2026-12-03"
+    guide: guides/social-media.md
+
+  - id: postiz
+    name: Postiz
+    url: https://github.com/gitroomhq/postiz-app
+    phase: 2
+    need: social
+    role: alt
+    kind: self-hosted
+    why: "Open-source Buffer alternative you run on your own server."
+    free_tier:
+      - "Free and open source; Docker Compose brings up the app with PostgreSQL, Redis and Temporal"
+      - "Needs about 2 GB of RAM at minimum, 8 GB recommended for a small team"
+    gotchas:
+      - "Self-hosted, each social network requires you to create your own developer app; Meta, YouTube and TikTok approval can take weeks"
+      - "The hosted version has no free plan (from $29/mo after a 7-day trial)"
+    commercial: "yes"
+    hq: "your server"
+    license: "AGPL-3.0"
+    pricing_url: https://github.com/gitroomhq/postiz-app
+    mcp:
+      status: official
+      docs: https://docs.postiz.com/mcp/introduction
+      note: "Built in: /mcp on your own instance, or mcp.postiz.com/mcp on the hosted version"
+    api: "https://docs.postiz.com/public-api"
+    verified: "2026-12-03"
+
+  - id: tally
+    name: Tally
+    url: https://tally.so/
+    phase: 2
+    need: forms
+    role: pick
+    kind: saas
+    why: "Unlimited free forms and surveys: bug reports, feature requests, waitlists."
+    free_tier:
+      - "Unlimited forms and responses (fair use)"
+      - "Conditional logic, 10 MB uploads, webhooks and API"
+    gotchas:
+      - "Fair use: around 50,000 responses a month they will contact you"
+      - "Removing Tally branding needs Pro"
+    commercial: "yes"
+    hq: "Belgium"
+    pricing_url: https://tally.so/pricing
+    next_tier:
+      plan: "Pro"
+      price: "$29/mo"
+      includes: "No Tally branding, custom domains, team collaboration"
+      outgrow: "Branding removal or a teammate"
+    mcp:
+      status: official
+      endpoint: https://api.tally.so/mcp
+      docs: https://developers.tally.so/api-reference/mcp
+      note: "Beta; free on all plans"
+    api: "https://developers.tally.so/"
+    verified: "2026-12-03"
+    guide: guides/feedback.md
+
+  - id: crisp
+    name: Crisp
+    url: https://crisp.chat/
+    phase: 2
+    need: support
+    role: pick
+    kind: saas
+    why: "A chat bubble on the site and a shared inbox on your phone, so questions get answered."
+    free_tier:
+      - "2 seats"
+      - "Chat widget, contact form, shared inbox, mobile apps"
+      - "100 customer profiles"
+    gotchas:
+      - "No AI replies, automations or email channel on the free plan"
+    commercial: "yes"
+    hq: "France"
+    pricing_url: https://crisp.chat/en/pricing/
+    next_tier:
+      plan: "Mini"
+      price: "$45/mo per workspace"
+      includes: "4 seats, 5,000 customer profiles"
+      outgrow: "More than 100 customer profiles or a 3rd seat"
+    mcp:
+      status: official
+      endpoint: https://api.crisp.chat/mcp/
+      docs: https://docs.crisp.chat/guides/mcp-server/
+      note: "Uses a Crisp API token"
+    api: "https://docs.crisp.chat/references/rest-api/v1/"
+    verified: "2026-12-03"
+
+  - id: stripe
+    name: Stripe
+    url: https://stripe.com/
+    phase: 2
+    need: payments
+    role: pick
+    kind: saas
+    why: "No monthly fee: you pay a percentage only when you get paid."
+    free_tier:
+      - "No setup or monthly fee; a per-transaction fee on each payment"
+      - "Standard EEA cards 1.5% + €0.25; UK cards 2.5% + €0.25; other international cards 3.15% + €0.25 (+2% if currency is converted)"
+      - "Checkout and Payment Links at no extra charge"
+    gotchas:
+      - "You are the seller: VAT and sales tax across countries are your job (Stripe Tax helps, for a fee)"
+      - "Premium EEA cards cost 2.8% + €0.25, and each dispute costs €20"
+      - "Subscriptions through Stripe Billing add 0.7% of billing volume"
+      - "On a site served through Cloudflare's Free plan, take card details only on Stripe-hosted pages (Checkout, Payment Links)"
+    commercial: "yes"
+    hq: "USA / Ireland"
+    pricing_url: https://stripe.com/pricing
+    next_tier:
+      plan: "Add-ons (still pay as you go)"
+      price: "Billing 0.7%, Tax 0.5% per transaction, Managed Payments 3.5%"
+      includes: "Recurring billing, automatic tax calculation, or Stripe as merchant of record"
+      outgrow: "When you sell subscriptions or must collect VAT in several countries"
+    mcp:
+      status: official
+      endpoint: https://mcp.stripe.com
+      docs: https://docs.stripe.com/mcp
+      note: "Official Claude connector; use test mode while experimenting"
+    api: "https://docs.stripe.com/api"
+    verified: "2026-12-03"
+
+  - id: stripe-managed-payments
+    name: Stripe Managed Payments
+    url: https://stripe.com/managed-payments
+    phase: 2
+    need: payments
+    role: alt
+    kind: saas
+    why: "Merchant of record: Stripe is the legal seller and handles VAT and sales tax, fraud and disputes for you."
+    free_tier:
+      - "No monthly fee; 3.5% per transaction on top of standard Stripe card fees"
+      - "Tax handled in 80+ countries, customers in 195+"
+      - "Works with Checkout, Payment Links and subscriptions"
+    gotchas:
+      - "Digital products only (software, SaaS, courses, digital media): no physical goods, consulting or in-person events"
+      - "Sellers must be in a supported country (US, Canada, most of the EU/EEA, UK, Switzerland, Australia, Japan, Singapore, Hong Kong) and pass an eligibility review"
+      - "Only Checkout or Payment Links: no custom checkout with Elements, no custom domain on the checkout"
+      - "Replaces Lemon Squeezy, which closed sign-ups in November 2026 and stops processing payments on March 31, 2027"
+    commercial: "yes"
+    hq: "USA / Ireland"
+    pricing_url: https://docs.stripe.com/payments/managed-payments
+    mcp:
+      status: official
+      endpoint: https://mcp.stripe.com
+      docs: https://docs.stripe.com/mcp
+      note: "Through the Stripe MCP server; use test mode while experimenting"
+    api: "https://docs.stripe.com/payments/managed-payments/how-it-works"
+    verified: "2026-12-03"
+
+  # ======================= Added: more needs =======================
+  - id: cloudinary
+    name: Cloudinary
+    url: https://cloudinary.com/
+    phase: 0
+    need: images
+    role: pick
+    kind: saas
+    why: "Upload once, get every image resized, converted to WebP/AVIF and served from a CDN by changing the URL."
+    free_tier:
+      - "25 credits per rolling 30 days, shared between storage, bandwidth and transformations"
+      - "1 credit = 1 GB storage, or 1 GB bandwidth, or 1,000 transformations"
+    gotchas:
+      - "Credits are shared: a traffic spike on big images eats the storage budget too"
+      - "On a static site, pre-resizing images at build time costs nothing and may be all you need"
+    commercial: "yes"
+    hq: "USA / Israel"
+    pricing_url: https://cloudinary.com/pricing
+    next_tier:
+      plan: "Plus"
+      price: "$89/mo billed yearly"
+      includes: "225 credits a month"
+      outgrow: "More than ~25 GB of image traffic plus storage a month"
+    mcp:
+      status: official
+      endpoint: https://asset-management.mcp.cloudinary.com/mcp
+      docs: https://cloudinary.com/documentation/cloudinary_llm_mcp
+      note: "Several official servers (asset management, configuration, metadata, analysis, video), OAuth sign-in"
+    api: "https://cloudinary.com/documentation/image_upload_api_reference"
+    verified: "2026-12-03"
+
+  - id: gemini-api
+    name: Google Gemini API
+    url: https://ai.google.dev/
+    phase: 0
+    need: ai
+    role: pick
+    kind: saas
+    why: "Free access to capable models with just an API key from AI Studio, for summaries, classification or a chat feature."
+    free_tier:
+      - "Free tier on eligible models (Flash and Flash-Lite), within per-project limits on requests per minute, tokens per minute and requests per day"
+      - "Your exact limits are shown in AI Studio"
+    gotchas:
+      - "Free-tier quotas have been cut sharply before and differ per model: design for 429 errors"
+      - "Daily quotas reset at midnight Pacific time and apply per project, not per key"
+      - "Read the terms on how prompts are used on unpaid services before sending user data"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://ai.google.dev/gemini-api/docs/rate-limits
+    mcp:
+      status: none
+      note: "It is a model API, not a service to manage"
+    api: "https://ai.google.dev/api"
+    verified: "2026-12-03"
+
+  - id: cron-job-org
+    name: cron-job.org
+    url: https://cron-job.org/
+    phase: 0
+    need: cron
+    role: pick
+    kind: saas
+    why: "Calls a URL on a schedule (every minute to once a year): send digests, clean up data, keep caches warm."
+    free_tier:
+      - "Entirely free, unlimited jobs (fair use), as often as every minute"
+      - "Email alert when a job starts failing"
+    gotchas:
+      - "Requests time out after 30 seconds: the endpoint must answer fast and do heavy work in the background"
+      - "Only the most recent runs are kept in the history"
+    commercial: "yes"
+    hq: ""
+    pricing_url: https://cron-job.org/faq/
+    mcp:
+      status: none
+      note: "No official server; a few tiny community ones. The REST API is simple to call directly"
+    api: "https://docs.cron-job.org/rest-api.html"
+    verified: "2026-12-03"
+
+  - id: github-actions-schedule
+    name: GitHub Actions (schedule)
+    url: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule
+    phase: 0
+    need: cron
+    role: alt
+    kind: saas
+    why: "Run real code on a schedule, not just ping a URL, with your secrets already in GitHub."
+    free_tier:
+      - "Free on public repositories; private repos use the monthly Actions allowance ($12 on Free, about 2,000 Linux minutes)"
+    gotchas:
+      - "Not punctual: runs can start minutes late at busy times (especially on the hour), and 5 minutes is the shortest interval"
+      - "Cron times are in UTC and only run on the default branch"
+      - "Scheduled workflows are disabled after 60 days without activity in public repos"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+    mcp:
+      status: official
+      endpoint: https://api.githubcopilot.com/mcp/
+      docs: https://github.com/github/github-mcp-server
+    api: "https://docs.github.com/en/rest/actions"
+    verified: "2026-12-03"
+
+  - id: mozilla-observatory
+    name: MDN HTTP Observatory
+    url: https://developer.mozilla.org/en-US/observatory
+    phase: 1
+    need: security
+    role: pick
+    kind: saas
+    why: "Grades your security headers (CSP, HSTS, cookies...) and tells you exactly what to add."
+    free_tier:
+      - "Free, no account"
+      - "Scan history for every domain is public"
+    gotchas:
+      - "A domain can be rescanned at most once a minute"
+      - "A strict Content-Security-Policy can break analytics, chat or recording scripts: test after every change"
+    commercial: "yes"
+    hq: ""
+    pricing_url: https://developer.mozilla.org/en-US/observatory
+    mcp:
+      status: none
+    api: "https://developer.mozilla.org/en-US/observatory/docs/faq"
+    verified: "2026-12-03"
+    guide: guides/security.md
+
+  - id: dependabot
+    name: Dependabot
+    url: https://docs.github.com/en/code-security/dependabot
+    phase: 1
+    need: security
+    role: alt
+    kind: saas
+    why: "Opens pull requests when one of your dependencies has a known vulnerability."
+    free_tier:
+      - "Free on GitHub, public and private repositories"
+      - "Alerts for vulnerable dependencies, security-fix PRs, and optional version-update PRs"
+    gotchas:
+      - "Batch updates weekly with the groups option in dependabot.yml, or the PRs become noise you stop reading"
+      - "At most 5 open version-update PRs by default: new ones wait until you merge or close"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://docs.github.com/en/code-security/dependabot
+    mcp:
+      status: official
+      endpoint: https://api.githubcopilot.com/mcp/
+      docs: https://github.com/github/github-mcp-server
+      note: "Via the GitHub MCP server (Dependabot toolset)"
+    api: "https://docs.github.com/en/rest/dependabot"
+    verified: "2026-12-03"
+    guide: guides/security.md
+
+  - id: pagefind
+    name: Pagefind
+    url: https://pagefind.app/
+    phase: 2
+    need: search
+    role: pick
+    kind: library
+    why: "Full-text search for static sites, built at deploy time: no server, no account, no limits."
+    free_tier:
+      - "Free and open source; the index ships with your site"
+      - "Runs after your build on the HTML output; a 10,000-page site searches with under 300 kB of downloads"
+    gotchas:
+      - "Static content only: for search over user data or a database, use Algolia or Meilisearch"
+      - "Hosts with a cap on file count may need the max_fragments option"
+    commercial: "yes"
+    hq: "your site"
+    license: "MIT"
+    pricing_url: https://pagefind.app/
+    mcp:
+      status: none
+      note: "Front-end library"
+    api: "https://pagefind.app/docs/api/"
+    verified: "2026-12-03"
+
+  - id: algolia
+    name: Algolia
+    url: https://www.algolia.com/
+    phase: 2
+    need: search
+    role: alt
+    kind: saas
+    why: "Hosted instant search with typo tolerance and ready-made UI components."
+    free_tier:
+      - "10,000 search requests a month"
+      - "50,000 records"
+    gotchas:
+      - "The free plan was cut in August 2026 (records from 1M to 50K)"
+      - "When you hit the limit Algolia may suspend search until you upgrade"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://www.algolia.com/pricing/free-plan
+    next_tier:
+      plan: "Grow"
+      price: "pay as you go: $0.50 per extra 1,000 searches"
+      includes: "100,000 records, then $0.40 per 1,000"
+      outgrow: "More than 10,000 searches a month"
+    mcp:
+      status: official
+      docs: https://www.algolia.com/doc/guides/model-context-protocol
+      note: "Algolia-managed MCP servers: read-only search, analytics for your account, and docs"
+    api: "https://www.algolia.com/doc/rest-api/search/"
+    verified: "2026-12-03"
+
+  - id: meilisearch
+    name: Meilisearch
+    url: https://www.meilisearch.com/
+    phase: 2
+    need: search
+    role: alt
+    kind: self-hosted
+    why: "Open-source Algolia alternative on your own server, with no request limits."
+    free_tier:
+      - "Free and open source; a small VPS is enough for most side projects"
+      - "Meilisearch Cloud: no free plan, from $20/mo after a 14-day trial"
+    gotchas:
+      - "Keep the master key secret and give the browser a search-only key"
+      - "Some features (sharding, S3 snapshots) are Enterprise Edition and need a commercial licence in production"
+    commercial: "yes"
+    hq: "your server"
+    license: "MIT (Community Edition)"
+    pricing_url: https://www.meilisearch.com/pricing
+    mcp:
+      status: official
+      docs: https://github.com/meilisearch/meilisearch
+      note: "Built into the engine at /mcp since v1.54 (experimental); the older meilisearch-mcp package is deprecated"
+      reviewed: "2026-12-03"
+    api: "https://www.meilisearch.com/docs/reference/api/overview"
+    verified: "2026-12-03"
+
+  - id: featurebase
+    name: Featurebase
+    url: https://www.featurebase.app/
+    phase: 2
+    need: roadmap
+    role: pick
+    kind: saas
+    why: "Feedback board with voting, public roadmap and changelog in one place, so users see you listen."
+    free_tier:
+      - "Free forever with one seat"
+      - "Feedback boards, roadmap, changelog, surveys and help center"
+    gotchas:
+      - "AI features are paid per resolution, not part of the free plan"
+    commercial: "yes"
+    hq: ""
+    pricing_url: https://www.featurebase.app/pricing
+    next_tier:
+      plan: "Growth"
+      price: "from $29 per seat per month"
+      includes: "More seats and higher limits"
+      outgrow: "A second person answering feedback"
+    mcp:
+      status: official
+      endpoint: https://mcp.featurebase.app
+      docs: https://www.featurebase.app/integrations/mcp
+      note: "Hosted server, OAuth sign-in; tools marked read, write or delete"
+    api: "https://docs.featurebase.app/"
+    verified: "2026-12-03"
+
+  - id: fider
+    name: Fider
+    url: https://fider.io/
+    phase: 2
+    need: roadmap
+    role: alt
+    kind: self-hosted
+    why: "Open-source feedback and voting board you host yourself."
+    free_tier:
+      - "Free and open source; one Docker image plus PostgreSQL 12+"
+      - "Hosted Fider Cloud: free up to 250 feedback posts (fair use), Pro $25/mo"
+    gotchas:
+      - "Will not start without an email provider (SMTP, Mailgun or SES): sign-in links are sent by email"
+      - "Docker only: no Linux or Windows binaries"
+    commercial: "yes"
+    hq: "your server"
+    license: "AGPL-3.0"
+    pricing_url: https://fider.io/
+    mcp:
+      status: none
+      note: "No official server; the only community one is tiny and stale"
+    api: "https://docs.fider.io/api/overview"
+    verified: "2026-12-03"

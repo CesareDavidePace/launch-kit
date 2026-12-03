@@ -1,0 +1,68 @@
+# Ready-made stacks. Each recipe lists tool ids from data/tools.yaml in the
+# order you should set them up, plus a rough monthly cost at three traffic levels.
+#
+# Cost assumptions (keep them honest and visible):
+#   - "visits" = monthly visits; ~3 tracked analytics events per visit
+#   - the domain (~€10–15 a year) is not included
+#   - prices are the first paid step from data/tools.yaml, in USD, before tax
+
+assumptions:
+  - "Visits are per month; analytics counts about 3 events per visit."
+  - "The domain itself (about €10–15 a year) is not included."
+  - "Prices are list prices before tax, from the next_tier field of each tool."
+
+recipes:
+  - id: static-site
+    name: "Static site or landing page"
+    for: "A portfolio, a product page, a docs site, an event page."
+    stack: [cloudflare-dns, github, cloudflare-pages, cloudflare-email-routing, umami, uptimerobot, search-console, pagespeed, mozilla-observatory, tally]
+    optional: [cloudinary, pagefind, buffer]
+    cost:
+      "1k": "$0"
+      "10k": "$0"
+      "100k": "~$20/mo: Umami Cloud passes 100,000 events (or self-host it for the price of a small VPS)"
+    cost_checked: "2026-12-03"
+
+  - id: free-tool
+    name: "Free web tool"
+    for: "A calculator, a map, a generator: free to use, no login, the goal is reach."
+    stack: [cloudflare-dns, github, cloudflare-pages, cloudflare-email-routing, umami, clarity, cookieconsent, uptimerobot, sentry, search-console, tally, buffer]
+    optional: [gemini-api, cron-job-org, featurebase]
+    cost:
+      "1k": "$0"
+      "10k": "$0"
+      "100k": "~$20/mo for Umami Cloud; Clarity stays free; watch Sentry's 5,000 errors"
+    cost_checked: "2026-12-03"
+
+  - id: saas
+    name: "SaaS with login and payments"
+    for: "A web app people sign up for and pay monthly."
+    stack: [cloudflare-dns, github, cloudflare-pages, supabase, cloudflare-r2, cloudflare-email-routing, resend, umami, posthog, cookieconsent, uptimerobot, sentry, mozilla-observatory, dependabot, search-console, brevo-newsletter, crisp, featurebase, stripe, cron-job-org]
+    optional: [clerk, neon, cloudinary, gemini-api, buffer]
+    cost:
+      "1k": "$0, as long as the project gets daily activity (Supabase pauses idle free projects)"
+      "10k": "~$25–45/mo: Supabase Pro so it never pauses, and Resend Pro once signups pass 100 emails on a busy day"
+      "100k": "~$90–120/mo: Supabase Pro, Resend Pro, Umami Pro, Sentry Team; PostHog pay-as-you-go past 1M events; Stripe fees on top of revenue"
+    cost_checked: "2026-12-03"
+
+  - id: newsletter-blog
+    name: "Blog or newsletter"
+    for: "Writing that grows an audience by email."
+    stack: [cloudflare-dns, github, cloudflare-pages, cloudflare-email-routing, umami, brevo-newsletter, tally, buffer, search-console, pagespeed, pagefind]
+    optional: [cloudinary, mailerlite, listmonk]
+    cost:
+      "1k": "$0"
+      "10k": "$0–9/mo: Brevo Starter once your list passes ~300 and you mail it in one go"
+      "100k": "~$30/mo and up: Brevo Starter (its price grows with emails sent) plus Umami Pro (or self-host both with Listmonk and Umami)"
+    cost_checked: "2026-12-03"
+
+  - id: mobile-backend
+    name: "Backend for a mobile app"
+    for: "An iOS/Android app that needs accounts, data, file uploads and crash reports."
+    stack: [github, supabase, cloudflare-r2, resend, sentry, posthog, uptimerobot, crisp, cron-job-org]
+    optional: [clerk, neon, gemini-api, stripe, stripe-managed-payments]
+    cost:
+      "1k": "$0 (but the free Supabase project pauses after a week with no requests)"
+      "10k": "~$25/mo: Supabase Pro"
+      "100k": "~$75–100/mo: Supabase Pro, Sentry Team, Resend Pro; PostHog pay-as-you-go past 1M events"
+    cost_checked: "2026-12-03"
