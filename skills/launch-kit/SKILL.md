@@ -22,7 +22,9 @@ The data lives in three YAML files. Read them before recommending anything; neve
 
 Each tool has: `need`, `phase` (0 foundations, 1 launch, 2 growth), `role` (pick/alt), `free_tier`, `gotchas`, `commercial` (yes/no/unclear), `hq`, `pricing_url`, `next_tier` (`false` = no paid plan), `mcp` (status, endpoint, docs), `api`, `guide`, `verified`. Each recipe has `stack`, `optional`, `notes` and `cost`. A `verified` date older than ~4 months, or empty, means: tell the person to confirm the limit on `pricing_url`.
 
-**Links.** Paths such as `guides/hosting.md` or `gdpr/README.md` are files in the repository. Always give them as full links: `https://github.com/cesaredavidepace/launch-kit/blob/main/<path>`. Never paste a bare relative path.
+**Links.** Paths such as `guides/hosting.md` or `gdpr/README.md` are files in the repository. Always give them as full links: `https://github.com/cesaredavidepace/launch-kit/blob/main/<path>`. Never paste a bare relative path, and never send the person to "the README" or "the guides" in general: link the specific guide.
+
+**Tools that are not in the data.** launch-kit can't cover every tool. If the project needs one it doesn't list (an AI image API, a game store, a CMS), or the person already uses one, and you can search the web, look up its official pricing or limits page and use that. Mark it clearly: "not in launch-kit, from <link>, checked today: verify before relying on it". If you can't search, name it, say launch-kit has no data on it, and don't quote limits or prices from memory.
 
 ## 1. Understand the project (one short round)
 
@@ -51,7 +53,7 @@ Then ask at most five questions, in a single message, skipping any the person al
    - it charges from day one → move payments to the end of phase 1 (with the checklist's terms-of-sale line) and test them before launch day;
    - framework that needs a server (Next.js with server rendering, middleware or server actions; Astro or Nuxt with `output: 'server'`; SvelteKit or Remix with a server). Missing `output: 'export'` alone doesn't prove it: look for API routes, middleware, `next/image` without `unoptimized`, or cookies and headers read on the server → `cloudflare-workers` instead of `cloudflare-pages`;
    - iOS or Android app selling subscriptions or digital content → say up front that Apple and Google require their in-app purchase systems; offer Stripe only for web sales;
-   - keep what they already use unless it has a blocking problem. If it is not in `tools.yaml` (for example Firebase), keep it, say launch-kit has no data on it, drop the tools it makes redundant (another login provider, for example) and don't invent its limits;
+   - keep what they already use unless it has a blocking problem. If it is not in `tools.yaml` (for example Firebase), keep it, drop the tools it makes redundant (another login provider, for example) and follow "Tools that are not in the data" in step 0;
    - drop what the project does not need (no database for a static site).
 3. Order the stack by `phase` (0, then 1, then 2), keeping the recipe's order inside each phase. A recipe note or a rule above can move a tool to another phase. Use the same order in step 4 and in the hand-over checklist.
 4. Present it as a compact table with four columns: **tool** (with 🤖 if it has an official MCP server), **what it does**, **free limit that matters**, **watch out**. One short line per cell. Below the table, add a few **"for you specifically"** lines with the gotchas that depend on their country, platform or business model (for example Italian e-invoicing, app-store payments, Vercel Hobby with ads), even if a cell already holds another gotcha for that tool.
