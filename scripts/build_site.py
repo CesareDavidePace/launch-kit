@@ -58,6 +58,7 @@ TEMPLATE = r"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>launch-kit · free tools to launch online</title>
 <meta name="description" content="Free tools to launch a website or online service, with verified limits, gotchas, costs at scale and MCP support.">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ba8ba987-68c1-43ad-bab0-3bedbd4d4bba" data-domains="cesaredavidepace.github.io"></script>
 <style>
 :root{--bg:#fafaf7;--fg:#1b1b18;--muted:#6b6b63;--line:#e4e3dc;--card:#fff;--accent:#0b7285;--accent-soft:#e3f2f4;--warn:#9a5b00;--warn-soft:#fff4e0;--ok:#2b7a3d}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe4;--muted:#a3a299;--line:#2c2c29;--card:#1c1c1a;--accent:#5fc4d4;--accent-soft:#16343a;--warn:#f0b35a;--warn-soft:#3a2a12;--ok:#7fd18f}}
