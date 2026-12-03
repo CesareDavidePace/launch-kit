@@ -45,7 +45,7 @@ docker compose logs -f caddy   # wait for "certificate obtained successfully"
 | Service | URL | Initial credentials |
 |---|---|---|
 | Umami | `https://stats.yourdomain.com` | `admin` / `umami`: **change it immediately** |
-| Uptime Kuma | `https://status.yourdomain.com` | you create the user on first visit |
+| Uptime Kuma | `https://status.yourdomain.com` | on first visit pick the database (**SQLite** is fine), then create the user |
 | Listmonk | `https://news.yourdomain.com/admin` | the ones in `.env` |
 
 In Listmonk go to **Settings → SMTP** and add an SMTP (Brevo or Resend, for example), or it can't send.
