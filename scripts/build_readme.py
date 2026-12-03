@@ -254,6 +254,8 @@ def render_recipes(recipes: dict, tools: dict) -> str:
         if r.get("optional"):
             opts = ", ".join(f"[{esc(by_id[o]['name'])}]({by_id[o]['url']})" for o in r["optional"])
             out.append(f"\n**Optional:** {opts}")
+        for note in r.get("notes") or []:
+            out.append(f"\n> 💡 {esc(note)}")
         c = r["cost"]
         out.append("\n| Visits/month | 1,000 | 10,000 | 100,000 |\n|---|---|---|---|")
         out.append(f"| **Monthly cost** | {esc(c['1k'])} | {esc(c['10k'])} | {esc(c['100k'])} |\n")

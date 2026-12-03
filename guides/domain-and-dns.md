@@ -16,7 +16,8 @@ Register the domain in your own name or your company's, never in the name of who
 
 1. Create a Cloudflare account → **Add a site** → **Free** plan.
 2. Cloudflare imports the DNS records it finds. Check them.
-3. It gives you **two nameservers**. Replace the current ones at your registrar with these.
+3. It gives you **two nameservers**. At your registrar, first **turn off DNSSEC** if it is on (otherwise the domain stops resolving), then replace the current nameservers with these.
+   - If the domain is already live (a site, email, forwarding at the registrar), compare the imported records with the old ones before switching: anything missing stops working. Registrar email forwarding stops too; use Cloudflare Email Routing instead.
 4. Wait for the "your site is now active on Cloudflare" email.
 
 ## 3. Settings to change right away

@@ -12,7 +12,7 @@ Email is two separate jobs:
 3. Confirm the destination address from the email you receive.
 4. Let Cloudflare add the MX and SPF records.
 
-**Careful:** if you already have an SPF record (for example for Resend), there must be **only one**, containing both `include`s:
+**Careful:** a domain (or subdomain) can have **only one** SPF record. If you send with Resend from a subdomain such as `mail.yourdomain.com` (recommended below), its SPF lives on that subdomain and doesn't touch this one. Only if you send from the root domain do you need to merge both `include`s into a single record:
 
 ```
 v=spf1 include:_spf.mx.cloudflare.net include:amazonses.com ~all

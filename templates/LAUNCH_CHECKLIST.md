@@ -34,15 +34,16 @@ Delete the lines that don't apply to your project.
 - [ ] PageSpeed Insights on mobile: LCP, INP, CLS in the green
 - [ ] Security headers checked (MDN Observatory), Dependabot on, 2FA on every account
 - [ ] Privacy policy published and linked in the footer, listing every provider
-- [ ] Cookie banner only if a tool needs it; reject as easy as accept
+- [ ] Cookie banner only if a tool needs it; reject as easy as accept (ads in the EEA/UK/CH: a Google-certified CMP)
 
 ## Phase 2 — Growth
 
 - [ ] "Report a problem" and "What's missing?" forms on the site
-- [ ] Newsletter / waitlist with double opt-in
+- [ ] Newsletter / waitlist with double opt-in (Phase 1 if the product isn't out yet)
 - [ ] Social channels connected, first week of posts queued, UTM links on every link
 - [ ] Live chat or a clear contact route
-- [ ] Payments tested end to end in test mode (if paid)
+- [ ] Payments tested end to end in test mode (if paid: move this before launch day)
+- [ ] Selling digital goods to EU consumers: terms of sale, withdrawal-right waiver at checkout, invoicing sorted with your accountant
 - [ ] Public roadmap / changelog (optional)
 
 ## Launch day

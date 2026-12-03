@@ -133,7 +133,7 @@ tools:
     need: hosting
     role: pick
     kind: saas
-    why: "Unlimited bandwidth on the free plan and commercial use allowed: the default for a static or JAMstack site."
+    why: "Unlimited bandwidth on the free plan and commercial use allowed: the default for a static site or a single-page app."
     free_tier:
       - "500 builds per month, 1 build at a time"
       - "Unlimited sites, static requests and bandwidth"
@@ -141,6 +141,7 @@ tools:
     gotchas:
       - "Pages Functions count against your Workers plan quota"
       - "25 MiB maximum per file"
+      - "Static output only (plus small Functions): a Next.js app with server rendering, middleware or server actions belongs on Cloudflare Workers"
     commercial: "yes"
     hq: "USA"
     pricing_url: https://developers.cloudflare.com/pages/platform/limits/
@@ -168,7 +169,7 @@ tools:
     free_tier:
       - "Free Hobby plan with monthly usage limits; if you exceed one, that feature stops until 30 days have passed"
     gotchas:
-      - "Hobby is restricted to non-commercial, personal use: a project that makes money belongs on Pro"
+      - "The terms limit Hobby to 'personal or non-commercial use': a project that makes money belongs on Pro"
     commercial: "no"
     hq: "USA"
     pricing_url: https://vercel.com/docs/plans/hobby
@@ -184,6 +185,38 @@ tools:
     api: "https://vercel.com/docs/rest-api"
     verified: "2026-12-03"
 
+
+  - id: cloudflare-workers
+    name: Cloudflare Workers
+    url: https://workers.cloudflare.com/
+    phase: 0
+    need: hosting
+    role: alt
+    kind: saas
+    why: "For apps that need a server (Next.js with login, SSR, middleware, API routes): runs them at the edge, commercial use allowed."
+    free_tier:
+      - "100,000 requests a day, 10 ms of CPU per request"
+      - "Static assets free and unlimited"
+      - "Next.js 15/16 through the vinext plugin (beta) or the OpenNext adapter"
+    gotchas:
+      - "Past 100,000 requests in a day it returns errors until midnight UTC: move to Workers Paid before you get close"
+      - "10 ms of CPU per request on Free is tight for heavy server rendering, and middleware runs on every request: a SaaS with real users should plan on Workers Paid ($5/mo) from launch"
+      - "Next.js support is an adapter, not Vercel: check the vinext/OpenNext compatibility list for the features you use"
+    commercial: "yes"
+    hq: "USA"
+    pricing_url: https://developers.cloudflare.com/workers/platform/pricing/
+    next_tier:
+      plan: "Workers Paid"
+      price: "$5/mo minimum"
+      includes: "10M requests and 30M CPU ms a month, then pay per use; up to 5 minutes of CPU per request"
+      outgrow: "About 100,000 requests a day, or pages that need more than 10 ms of CPU"
+    mcp:
+      status: official
+      docs: https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/
+      note: "Via the Cloudflare API MCP server and the Workers Builds and Observability servers"
+    api: "https://developers.cloudflare.com/api/"
+    verified: "2026-12-03"
+    guide: guides/hosting.md
   - id: supabase
     name: Supabase
     url: https://supabase.com/
@@ -199,6 +232,7 @@ tools:
     gotchas:
       - "Free projects pause after 1 week of inactivity and stay offline until you resume them"
       - "No automatic backups on the free plan: export your data yourself"
+      - "The built-in auth email sender sends 2 emails an hour, only to your team: set custom SMTP (e.g. Resend) before real users sign up"
     commercial: "yes"
     hq: "USA"
     license: "Apache-2.0"
@@ -212,7 +246,7 @@ tools:
       status: official
       endpoint: https://mcp.supabase.com/mcp
       docs: https://supabase.com/docs/guides/getting-started/mcp
-      note: "Official Claude connector; add ?read_only=true for read-only"
+      note: "Official Claude connector; add ?read_only=true for read-only (then it cannot create projects or run migrations)"
     api: "https://supabase.com/docs/reference/api/introduction"
     verified: "2026-12-03"
     guide: guides/database-and-login.md
@@ -720,9 +754,10 @@ tools:
       - "Free and open source, no account, hosted with your site"
       - "Blocks a script until consent: add type=\"text/plain\" and data-category to its tag"
     gotchas:
-      - "You only need it if you use tools that set non-essential cookies (Clarity, Google Analytics, ad pixels)"
+      - "You only need it if you use tools that set non-essential cookies (Clarity, PostHog recordings, Google Analytics, ad pixels)"
       - "Google Consent Mode is not built in: wire it yourself with the documented gtag example"
-      - "Does not work with Google AdSense, Ad Manager or AdMob (since January 2024)"
+      - "Does not work with Google AdSense, Ad Manager or AdMob: for personalized ads in the EEA and UK (since January 2024) and Switzerland (since July 2024) Google requires a Google-certified CMP using the IAB TCF, such as the one in AdSense's Privacy & messaging. Use that single CMP for every tool instead of two banners"
+      - "For websites only: a native mobile app asks for consent inside the app"
     commercial: "yes"
     hq: "your site"
     license: "MIT"
@@ -923,6 +958,7 @@ tools:
       - "100 customer profiles"
     gotchas:
       - "No AI replies, automations or email channel on the free plan"
+      - "The 100 customer profiles fill up with everyone who writes in: a paying SaaS reaches it early"
     commercial: "yes"
     hq: "France"
     pricing_url: https://crisp.chat/en/pricing/
@@ -953,6 +989,8 @@ tools:
       - "Checkout and Payment Links at no extra charge"
     gotchas:
       - "You are the seller: VAT and sales tax across countries are your job (Stripe Tax helps, for a fee)"
+      - "Italian sellers must issue e-invoices through the SdI system, which Stripe does not document supporting: plan an e-invoicing service"
+      - "Inside an iOS or Android app, digital goods and subscriptions must use Apple or Google in-app purchase (US App Store apps may link out to a web checkout)"
       - "Premium EEA cards cost 2.8% + €0.25, and each dispute costs €20"
       - "Subscriptions through Stripe Billing add 0.7% of billing volume"
       - "On a site served through Cloudflare's Free plan, take card details only on Stripe-hosted pages (Checkout, Payment Links)"
@@ -986,12 +1024,15 @@ tools:
       - "Works with Checkout, Payment Links and subscriptions"
     gotchas:
       - "Digital products only (software, SaaS, courses, digital media): no physical goods, consulting or in-person events"
-      - "Sellers must be in a supported country (US, Canada, most of the EU/EEA, UK, Switzerland, Australia, Japan, Singapore, Hong Kong) and pass an eligibility review"
+      - "Sellers must pass an eligibility review and be based in a supported country: US, Canada, UK, Switzerland, Norway, Liechtenstein, Australia, Japan, Singapore, Hong Kong, and Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden"
+      - "Stripe sells to your customers and handles their VAT; you are paid by Stripe and still have to account for that income (in Italy, e-invoicing through the SdI): ask your accountant how it works for you"
       - "Only Checkout or Payment Links: no custom checkout with Elements, no custom domain on the checkout"
+      - "Not a way around app stores: inside iOS and Android apps, digital purchases still go through Apple or Google"
       - "Replaces Lemon Squeezy, which closed sign-ups in November 2026 and stops processing payments on March 31, 2027"
     commercial: "yes"
     hq: "USA / Ireland"
     pricing_url: https://docs.stripe.com/payments/managed-payments
+    next_tier: false
     mcp:
       status: official
       endpoint: https://mcp.stripe.com

@@ -17,7 +17,7 @@
 2. Under **Alert contacts**, add your email and, if you use them, Discord or Google Chat.
 3. Optional: create a public **status page** and link it in your footer.
 
-> ⚠️ **Commercial use.** Between 2024 and 2026 UptimeRobot's terms limited the free plan to personal use. The current pricing page says "personal and commercial projects". If your project makes money, re-read the terms the day you sign up. Otherwise use Better Stack (10 monitors, commercial use allowed) or self-host Uptime Kuma.
+> ℹ️ **Commercial use.** Between 2024 and 2026 UptimeRobot's terms limited the free plan to personal use. The terms now say it is "available for any use, including commercial and business use", so a project that makes money can use the free plan.
 
 ## Uptime Kuma (self-hosted)
 

@@ -20,6 +20,7 @@
 
 5. **Authentication → Providers:** enable email (magic link or password) and any social logins you want. For Google or GitHub login you create an OAuth app on their side and paste the keys here.
 6. **Authentication → URL Configuration:** set your production domain as the Site URL, or login emails will link to `localhost`.
+7. **Authentication → Emails → SMTP Settings:** turn on custom SMTP before real users sign up. The built-in sender delivers only 2 emails an hour and only to your team's addresses. With Resend: host `smtp.resend.com`, port 465, user `resend`, password = a Resend API key, sender `no-reply@mail.yourdomain.com`. With Brevo instead: host `smtp-relay.brevo.com`, port 587, your Brevo SMTP login and an SMTP key (its 300 emails a day are shared with your newsletter). Then raise the email rate limit under **Authentication → Rate Limits** (it starts at 30 an hour).
 
 ## The two free-plan traps
 

@@ -16,7 +16,9 @@ recipes:
     name: "Static site or landing page"
     for: "A portfolio, a product page, a docs site, an event page."
     stack: [cloudflare-dns, github, cloudflare-pages, cloudflare-email-routing, umami, uptimerobot, search-console, pagespeed, mozilla-observatory, tally]
-    optional: [cloudinary, pagefind, buffer]
+    optional: [brevo-newsletter, cloudinary, pagefind, buffer]
+    notes:
+      - "Not released yet (a game, an app, a product coming soon)? Add Brevo as a waitlist in phase 1: the mailing list is what the page is for."
     cost:
       "1k": "$0"
       "10k": "$0"
@@ -38,11 +40,30 @@ recipes:
     name: "SaaS with login and payments"
     for: "A web app people sign up for and pay monthly."
     stack: [cloudflare-dns, github, cloudflare-pages, supabase, cloudflare-r2, cloudflare-email-routing, resend, umami, posthog, cookieconsent, uptimerobot, sentry, mozilla-observatory, dependabot, search-console, brevo-newsletter, crisp, featurebase, stripe, cron-job-org]
-    optional: [clerk, neon, cloudinary, gemini-api, buffer]
+    optional: [cloudflare-workers, stripe-managed-payments, clerk, neon, cloudinary, gemini-api, buffer]
+    notes:
+      - "Framework that needs a server (Next.js with server rendering, middleware or server actions)? Swap Cloudflare Pages for Cloudflare Workers."
+      - "Point Supabase Auth at Resend over SMTP before launch: the built-in sender is for testing only."
+      - "Selling digital products and don't want to handle VAT? Stripe Managed Payments is the merchant of record, for 3.5% more."
     cost:
       "1k": "$0, as long as the project gets daily activity (Supabase pauses idle free projects)"
-      "10k": "~$25–45/mo: Supabase Pro so it never pauses, and Resend Pro once signups pass 100 emails on a busy day"
-      "100k": "~$90–120/mo: Supabase Pro, Resend Pro, Umami Pro, Sentry Team; PostHog pay-as-you-go past 1M events; Stripe fees on top of revenue"
+      "10k": "~$25–50/mo: Supabase Pro so it never pauses, Resend Pro once signups pass 100 emails on a busy day, +$5 for Workers Paid if you use Workers"
+      "100k": "~$90–100/mo: Supabase Pro, Resend Pro, Umami Pro, Sentry Team; +$45 for Crisp once 100 customers have written in; +$5 for Workers Paid if you use it; PostHog past 1M events; Stripe fees on top of revenue"
+    cost_checked: "2026-12-03"
+
+  - id: digital-product
+    name: "Sell a course, ebook or template"
+    for: "A landing page that sells a digital product, without handling VAT yourself."
+    stack: [cloudflare-dns, github, cloudflare-pages, cloudflare-email-routing, umami, uptimerobot, search-console, pagespeed, brevo-newsletter, stripe-managed-payments, tally]
+    optional: [stripe, buffer, cloudinary, featurebase]
+    notes:
+      - "Stripe Managed Payments is the merchant of record: it sells to your buyers and handles VAT in 80+ countries, for 3.5% on top of card fees. Plain Stripe is cheaper but leaves VAT to you."
+      - "Selling to EU consumers: publish terms of sale, and at checkout ask buyers to agree that access starts now and they give up the 14-day withdrawal right."
+      - "Where the course itself lives (videos, members area) is not covered by launch-kit: keep the platform you use."
+    cost:
+      "1k": "$0 plus fees per sale (card fee + 3.5%)"
+      "10k": "$0–9/mo: Brevo Starter once your list passes ~300 and you mail it in one go; fees per sale"
+      "100k": "~$30/mo: Brevo Starter plus Umami Pro; fees per sale"
     cost_checked: "2026-12-03"
 
   - id: newsletter-blog
@@ -50,17 +71,25 @@ recipes:
     for: "Writing that grows an audience by email."
     stack: [cloudflare-dns, github, cloudflare-pages, cloudflare-email-routing, umami, brevo-newsletter, tally, buffer, search-console, pagespeed, pagefind]
     optional: [cloudinary, mailerlite, listmonk]
+    notes:
+      - "Cost depends on the size of your list more than on visits: the free plan sends 300 emails a day, so a list of 2,000 goes out over 7 days unless you pay for Brevo Starter."
+      - "Bringing an existing list? Import only people who agreed to receive your emails, keep the proof, and consider a short re-confirmation email first."
+      - "Listmonk saves money only with a cheap SMTP such as Amazon SES: through Brevo or Resend it keeps their daily limits. It also needs a server and the command line."
     cost:
       "1k": "$0"
       "10k": "$0–9/mo: Brevo Starter once your list passes ~300 and you mail it in one go"
-      "100k": "~$30/mo and up: Brevo Starter (its price grows with emails sent) plus Umami Pro (or self-host both with Listmonk and Umami)"
+      "100k": "~$30/mo and up: Brevo Starter (its price grows with emails sent) plus Umami Pro (or self-host Umami)"
     cost_checked: "2026-12-03"
 
   - id: mobile-backend
     name: "Backend for a mobile app"
     for: "An iOS/Android app that needs accounts, data, file uploads and crash reports."
     stack: [github, supabase, cloudflare-r2, resend, sentry, posthog, uptimerobot, crisp, cron-job-org]
-    optional: [clerk, neon, gemini-api, stripe, stripe-managed-payments]
+    optional: [clerk, neon, gemini-api, stripe]
+    notes:
+      - "Selling subscriptions or digital content inside an iOS or Android app? Apple and Google require their in-app purchase systems; Stripe only fits web sales (or a link-out on the US App Store)."
+      - "Costs grow with active users and API requests more than with visits: read the 1k/10k/100k columns as monthly active users."
+      - "Web-only items in the checklist (sitemap, cookie banner, PageSpeed) don't apply; App Store privacy labels and in-app account deletion do."
     cost:
       "1k": "$0 (but the free Supabase project pauses after a week with no requests)"
       "10k": "~$25/mo: Supabase Pro"
