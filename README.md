@@ -5,10 +5,12 @@
 [![Checks](https://github.com/cesaredavidepace/launch-kit/actions/workflows/check.yml/badge.svg)](https://github.com/cesaredavidepace/launch-kit/actions/workflows/check.yml)
 [![Launched with launch-kit](https://img.shields.io/badge/launched%20with-launch--kit-0b7285)](#built-with-launch-kit)
 
+44 tools · 6 recipes · every limit checked on the official pricing page (last full pass: December 2026) · no affiliate links, no sponsors
+
 This is not another list of 300 links. Each need has **one recommended pick** and a couple of alternatives at most, with:
 
 - **the free-plan limits**, and the date someone last checked them on the official page;
-- **the gotchas** worth knowing up front: daily caps, bans on commercial use, quotas that vanish in an hour;
+- **the gotchas** worth knowing up front: Resend's free plan is 3,000 emails a month but only 100 a day, Vercel Hobby bans commercial use, Supabase pauses free projects after a week of inactivity;
 - **when you'll outgrow the free plan**, and what the next step costs;
 - **a setup guide** that takes minutes, not an afternoon;
 - **where each company is based**, because if your users are in Europe, GDPR matters;
