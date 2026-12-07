@@ -60,6 +60,7 @@ recipes:
       - "Stripe Managed Payments is the merchant of record: it sells to your buyers and handles VAT in 80+ countries, for 3.5% on top of card fees. Plain Stripe is cheaper but leaves VAT to you."
       - "Selling to EU consumers: publish terms of sale, and at checkout ask buyers to agree that access starts now and they give up the 14-day withdrawal right."
       - "Where the course itself lives (videos, members area) is not covered by launch-kit: keep the platform you use."
+      - "Export your customers, subscriptions and license keys from the payment provider regularly: if it closes or changes terms (as Lemon Squeezy did), moving payments is easy, rebuilding what lived on their side is not."
     cost:
       "1k": "$0 plus fees per sale (card fee + 3.5%)"
       "10k": "$0–9/mo: Brevo Starter once your list passes ~300 and you mail it in one go; fees per sale"

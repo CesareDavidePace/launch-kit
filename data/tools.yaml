@@ -202,6 +202,7 @@ tools:
       - "Past 100,000 requests in a day it returns errors until midnight UTC: move to Workers Paid before you get close"
       - "10 ms of CPU per request on Free is tight for heavy server rendering, and middleware runs on every request: a SaaS with real users should plan on Workers Paid ($5/mo) from launch"
       - "Next.js support is an adapter, not Vercel: check the vinext/OpenNext compatibility list for the features you use"
+      - "Validating license keys for a desktop app, CLI or extension? The daily count follows running installs, not visitors: cache a successful check on the device for a few days, and treat an error from your server as 'use the cached result', never as 'license invalid'"
     commercial: "yes"
     hq: "USA"
     pricing_url: https://developers.cloudflare.com/workers/platform/pricing/
